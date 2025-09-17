@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>executable-jar</artifactId>
+    <packaging>pom</packaging>
+    <version>1.0</version>
+    <description>打成可执行jar的方式</description>
+
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <!-- 源码文件编码 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- 资源文件编码 -->
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- 如果你用到过滤（${} 占位符替换），最好也显式写上 -->
+        <maven.resources.encoding>UTF-8</maven.resources.encoding>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>fastjson</artifactId>
+                <version>1.2.83</version>
+            </dependency>
+        </dependencies>
+
+    </dependencyManagement>
+
+    <modules>
+
+        <!--  jar可以执行，但是需要依赖lib，一般在同级目录下 -->
+        <module>maven-thin</module>
+
+        <!-- 多生成一个 xxx-jar-with-dependencies.jar,可以直接运行; 简单项目 -->
+        <module>maven-assembly</module>
+
+
+        <!-- 与 assembly 相比，shade 会重新打包 class,避免依赖冲突 -->
+        <module>maven-shade</module>
+
+        <!-- 使用springboot的maven插件打包 -->
+        <module>spring-boot-maven</module>
+
+
+    </modules>
+
+</project>
